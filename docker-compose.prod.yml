@@ -1,0 +1,8 @@
+# Utilisé sur le serveur de production par le pipeline CD.
+# On ne construit rien ici : on récupère l'image déjà construite par GitHub Actions.
+services:
+  app:
+    image: ${IMAGE:-ghcr.io/ton-pseudo/todo-cicd:latest}
+    ports:
+      - "80:3000"
+    restart: unless-stopped
